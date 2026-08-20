@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry, Jellian - From Your Minion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FCE029 0%, #FFD700 50%, #1E5AA8 100%);
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15) 0%, transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 20%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .banana-rain {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .banana {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .goggles {
+      width: 120px;
+      height: 60px;
+      background: #C0C0C0;
+      border-radius: 30px;
+      position: relative;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .eye {
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 50%;
+      border: 4px solid #888;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pupil {
+      width: 18px;
+      height: 18px;
+      background: #5C4033;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: lookAround 4s ease-in-out infinite;
+    }
+
+    .pupil::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes lookAround {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      25% { transform: translate(-50%, -50%) translateX(-8px); }
+      75% { transform: translate(-50%, -50%) translateX(8px); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      border: 4px solid #1E5AA8;
+      margin-bottom: 1.5rem;
+    }
+
+    .card::after {
+      content: '\1F34C';
+      position: absolute;
+      top: -20px;
+      right: -15px;
+      font-size: 3rem;
+      transform: rotate(25deg);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    .card::before {
+      content: '\1F34C';
+      position: absolute;
+      bottom: -15px;
+      left: -10px;
+      font-size: 2.5rem;
+      transform: rotate(-20deg);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    .title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: #1E5AA8;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 0px #FCE029;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 2rem;
+      text-align: left;
+      background: #FFFBE6;
+      padding: 1.5rem;
+      border-radius: 16px;
+      border-left: 5px solid #FCE029;
+    }
+
+    .message p { margin-bottom: 1rem; }
+    .message p:last-child { margin-bottom: 0; }
+
+    .highlight {
+      color: #1E5AA8;
+      font-weight: 700;
+    }
+
+    .heart-container {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .heart {
+      font-size: 2rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    .heart:nth-child(2) { animation-delay: 0.3s; }
+    .heart:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* VIDEO SECTION */
+    .video-section {
+      margin: 1.5rem 0;
+      padding: 1.5rem 1rem;
+      background: linear-gradient(135deg, #1E5AA8, #2E7AD8);
+      border-radius: 20px;
+      border: 3px solid #FCE029;
+    }
+
+    .video-section h3 {
+      font-family: 'Fredoka One', cursive;
+      color: #FCE029;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      text-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+    }
+
+    .video-player {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: 3px solid #FCE029;
+    }
+
+    .video-player video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-note {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+
+    /* AUDIO SECTION */
+    .audio-section {
+      margin: 1.5rem 0;
+      padding: 1.5rem 1rem;
+      background: linear-gradient(135deg, #FCE029, #FFD700);
+      border-radius: 20px;
+      border: 3px solid #1E5AA8;
+    }
+
+    .audio-section h3 {
+      font-family: 'Fredoka One', cursive;
+      color: #1E5AA8;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .audio-player {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .audio-player audio {
+      width: 100%;
+      border-radius: 30px;
+    }
+
+    .audio-note {
+      color: #1E5AA8;
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* BUTTONS */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Nunito', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1E5AA8, #2E7AD8);
+      color: white;
+      box-shadow: 0 6px 20px rgba(30,90,168,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(30,90,168,0.5);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #FCE029, #FFD700);
+      color: #1E5AA8;
+      box-shadow: 0 6px 20px rgba(252,224,41,0.4);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(252,224,41,0.5);
+    }
+
+    .minion-feet {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      z-index: 2;
+    }
+
+    .foot {
+      width: 40px;
+      height: 20px;
+      background: #333;
+      border-radius: 20px 20px 5px 5px;
+      animation: tap 1s ease-in-out infinite alternate;
+    }
+
+    .foot:nth-child(2) { animation-delay: 0.5s; }
+
+    @keyframes tap {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+
+    .response-message {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-radius: 16px;
+      border: 3px solid #4CAF50;
+      animation: popIn 0.5s ease-out;
+    }
+
+    .response-message.show { display: block; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .response-message h3 {
+      color: #2E7D32;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .response-message p { color: #388E3C; font-size: 1rem; }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 10;
+      display: none;
+    }
+
+    .floating-hearts.active { display: block; }
+
+    .f-heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 3s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      20% { opacity: 1; transform: translateY(80vh) scale(1); }
+      100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+    }
+
+    .minion-quote {
+      font-style: italic;
+      color: #777;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 2px dashed #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="banana-rain" id="bananaRain"></div>
+
+  <div class="goggles">
+    <div class="eye"><div class="pupil"></div></div>
+    <div class="eye"><div class="pupil"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="title">I'm Sorry, Jellian</div>
+    <div class="subtitle">&#127820; From Your Silly Minion &#127820;</div>
+
+    <div class="heart-container">
+      <div class="heart">&#128155;</div>
+      <div class="heart">&#128153;</div>
+      <div class="heart">&#128155;</div>
+    </div>
+
+    <!-- VIDEO SECTION -->
+    <div class="video-section">
+      <h3>&#127909; Our Happy Memories &#127909;</h3>
+      <div class="video-player">
+        <video controls poster="thumbnail.jpg">
+          <source src="our_memories.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <p class="video-note">I miss these moments with you so much...</p>
+    </div>
+
+    <!-- AUDIO SECTION -->
+    <div class="audio-section">
+      <h3>&#127925; Underwear (I Swear) - Minions &#127925;</h3>
+      <div class="audio-player">
+        <audio controls>
+          <source src="underwear_minions.mp3" type="audio/mpeg">
+          Your browser does not support the audio tag.
+        </audio>
+      </div>
+      <p class="audio-note">&#127820; Play this while you read my apology! &#127820;</p>
+    </div>
+
+    <div class="message">
+      <p>My dearest <span class="highlight">Jellian Bandahala</span>,</p>
+      <p>I know I messed up big time. I let my immaturity get the best of me, and I couldn't handle my feelings the way I should have. That argument was terrible, and I'm truly sorry for all the hurt I caused you.</p>
+      <p>You deserve someone who can be calm, understanding, and mature &mdash; and I'm working every day to become that person for you. I hate that my actions made you feel anything less than loved.</p>
+      <p>I miss us. I miss your smile, your laugh, and the way you make every day brighter. Please give me another chance to prove that I can grow, learn, and love you better.</p>
+      <p><strong>Can we go back to being there for each other again?</strong></p>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary" onclick="forgiveMe()">
+        &#128155; Yes, I Forgive You &#128155;
+      </button>
+      <button class="btn btn-secondary" onclick="thinkAboutIt()">
+        &#127820; Let Me Think About It... &#127820;
+      </button>
+    </div>
+
+    <div class="response-message" id="yesResponse">
+      <h3>&#127881; POO-KA?! (Really?!)</h3>
+      <p>You just made this minion the happiest creature in the whole wide world! I promise to be better, to listen more, and to love you with everything I have. Thank you for believing in me, Jellian. Let's start over &mdash; together. &#128155;&#128153;</p>
+    </div>
+
+    <div class="response-message" id="thinkResponse" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-color: #FF9800;">
+      <h3 style="color: #E65100;">&#129300; Banana?</h3>
+      <p style="color: #EF6C00;">I understand... I know I have a lot to prove. Take all the time you need. I'll be right here, waiting and working on myself. Just know that every day without you feels like a world without bananas. &#127820;</p>
+    </div>
+
+    <div class="minion-quote">
+      "You are the banana to my minion heart." &mdash; A Very Sorry Minion
+    </div>
+  </div>
+
+  <div class="minion-feet">
+    <div class="foot"></div>
+    <div class="foot"></div>
+  </div>
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <script>
+    // Create falling bananas
+    const bananaRain = document.getElementById('bananaRain');
+    const bananas = ['&#127820;', '&#10024;', '&#128155;', '&#127775;'];
+
+    for (let i = 0; i < 15; i++) {
+      const banana = document.createElement('div');
+      banana.className = 'banana';
+      banana.innerHTML = bananas[Math.floor(Math.random() * bananas.length)];
+      banana.style.left = Math.random() * 100 + '%';
+      banana.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      banana.style.animationDelay = Math.random() * 5 + 's';
+      bananaRain.appendChild(banana);
+    }
+
+    function forgiveMe() {
+      document.getElementById('yesResponse').classList.add('show');
+      document.getElementById('thinkResponse').classList.remove('show');
+
+      const container = document.getElementById('floatingHearts');
+      container.classList.add('active');
+      container.innerHTML = '';
+
+      const heartEmojis = ['&#128155;', '&#128153;', '&#127820;', '&#128150;', '&#10024;', '&#127775;'];
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'f-heart';
+          heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          container.appendChild(heart);
+          setTimeout(() => heart.remove(), 4000);
+        }, i * 100);
+      }
+
+      setTimeout(() => {
+        document.getElementById('yesResponse').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    }
+
+    function thinkAboutIt() {
+      document.getElementById('thinkResponse').classList.add('show');
+      document.getElementById('yesResponse').classList.remove('show');
+
+      setTimeout(() => {
+        document.getElementById('thinkResponse').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    }
+  </script>
+</body>
+</html>
